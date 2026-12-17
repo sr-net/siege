@@ -41,7 +41,7 @@
     "@hono/graphql-server": "0.7.1",
     "@hono/node-server": "2.1.11",
     "gel": "2.2.1",
-    "graphql": "16.15.0",
+    "graphql": "17.1.0",
     "hono": "5.0.2",
     "pino": "10.4.0",
     "pino-pretty": "13.2.0",
