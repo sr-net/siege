@@ -6,11 +6,9 @@
     "specs": {
       "dependencies": {
         "@gqloom/valibot": "0.17.1",
-        "@hono/graphql-server": "0.7.4",
-        "@hono/node-server": "2.2.0",
         "gel": "2.2.1",
         "graphql": "17.1.0",
-        "hono": "5.0.6",
+        "h3": "2.1.2",
         "pino": "10.4.0",
         "pino-pretty": "13.2.0",
         "ts-dedent": "2.3.0",
@@ -35,14 +33,12 @@
       "@gel/generate": "0.7.1",
       "@gqloom/core": "0.17.1",
       "@gqloom/valibot": "0.17.1",
-      "@hono/graphql-server": "0.7.4",
-      "@hono/node-server": "2.2.0",
       "@tsconfig/node26": "26.0.2",
       "@tsconfig/strictest": "2.0.9",
       "@types/node": "26.6.12",
       "gel": "2.2.1",
       "graphql": "17.1.0",
-      "hono": "5.0.6",
+      "h3": "2.1.2",
       "lint-staged": "17.7.1",
       "oxfmt": "0.84.0",
       "oxlint": "1.99.0",
@@ -120,31 +116,6 @@
         "@gqloom/core": "required",
         "graphql": "required",
         "valibot": "required"
-      }
-    },
-    "@hono/graphql-server@0.7.4": {
-      "integrity": "sha512-2IuesmF/kPW4FVWdrG/5L6R5PQjqQ8W9tNwNzOQVD0kOOvv9PTG/hxVWBwAeNmd+/7sIuJtg9+POFnLilTki9g==",
-      "dependencies": {
-        "graphql": "16.15.0",
-        "hono": "5.0.6"
-      },
-      "peerDependencies": {
-        "hono": ">=3.0.0"
-      },
-      "peers": {
-        "hono": "required"
-      }
-    },
-    "@hono/node-server@2.2.0": {
-      "integrity": "sha512-eRiJ2DMgLE5RPSUmU/MApJpXf5TqK3RnGdqXldPExzX/90FdXN4o92r4TDSXowMSEJ6HSNJB6XfBiuiGsqdP4g==",
-      "dependencies": {
-        "hono": "5.0.6"
-      },
-      "peerDependencies": {
-        "hono": "^4 || ^5.0.0-0"
-      },
-      "peers": {
-        "hono": "required"
       }
     },
     "@iarna/toml@2.2.5": {
@@ -754,17 +725,29 @@
         "unicorn-magic": "0.3.0"
       }
     },
-    "graphql@16.15.0": {
-      "integrity": "sha512-32kz9FecohDiC/tgcViwnRXM7HFBVTPiW7pHO+DikKOI5KjhU/jNULOReXsrFqt2WAYbE9xFXsTffJw6iTO8qw=="
-    },
     "graphql@17.1.0": {
       "integrity": "sha512-JKCOa7rSQNrket/JFhuua86hljUO+IIpyUHfKxlKD6FEfbrLX8jc1FDrA0KPKI+s8OspBCF/5npYccAICHXPpQ=="
     },
+    "h3@2.1.2": {
+      "integrity": "sha512-dg3f8qE/v9U5KORmzTo8uTpp9HdjnQkEfRrEow0V5t4gxzrLJEA1jR2A+XP4CwaVrVsYN36d02JaS/gezHttTA==",
+      "dependencies": {
+        "rou3": "1.0.0",
+        "srvx": "1.0.11"
+      },
+      "bin": {
+        "h3": "bin/h3.mjs"
+      },
+      "peerDependencies": {
+        "crossws": "^0.4.12",
+        "ocache": ">=0.3.0"
+      },
+      "peers": {
+        "crossws": "optional",
+        "ocache": "optional"
+      }
+    },
     "help-me@5.0.0": {
       "integrity": "sha512-7xgomUX6ADmcYzFik0HzAxh/73YlKR9bmFzf51CZwR+b6YtzU2m0u49hQCqV6SvlqIqsaxovfwdvbnsw3b/zpg=="
-    },
-    "hono@5.0.6": {
-      "integrity": "sha512-1mYlei4WmYX7vg/+hN1Ok4MLmC2U6quQBOG4xBfwVIuAzmfWMckdF8N7oNqRNZrsGLF7iuhMvvxt660gf/C5SQ=="
     },
     "ignore@7.0.13": {
       "integrity": "sha512-2E8Q6rh+1RRSq/YdaGsNfXsEZy9FVqv6BSSrkmZJP7BnaoPnRfKL+YaofPvP+5rzdk144qSm6i4+hvPgUcbV4Q=="
@@ -984,6 +967,9 @@
     "reusify@1.1.0": {
       "integrity": "sha512-g6QUff04oZpHs0eG5p83rFLhHeV00ug/Yf9nZM6fLeUrPguBTkTQOdpAWWspMh55TZfVQDPaN3NQJfbVRAxdIw=="
     },
+    "rou3@1.0.0": {
+      "integrity": "sha512-ySeaQkSrua+ut9g+65I7FHqOFBaY8tV0FmccXItoq0q21se32Q3u4YiW7/RqXSosWgYJaaKwRHXy3BST9PeCNQ=="
+    },
     "run-parallel@1.2.0": {
       "integrity": "sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==",
       "dependencies": {
@@ -1028,6 +1014,12 @@
     },
     "split2@4.2.0": {
       "integrity": "sha512-UcjcJOWknrNkF6PLX83qcHM6KHgVKNkV62Y8a5uYDVv9ydGQVwAHMKqHdJje1VTWpljG0WYpCDhrCdAOYH4TWg=="
+    },
+    "srvx@1.0.11": {
+      "integrity": "sha512-EiQ9BorpHby+cp3qjYhQ/zIV4TYW7MrFqj20c64nkpScOpSC5Vx66kvmonm61q4oWm3dlk94KpWFntbo9sLVmg==",
+      "bin": {
+        "srvx": "bin/srvx.mjs"
+      }
     },
     "string-argv@0.4.0": {
       "integrity": "sha512-UOtaksJ3SK3KLHba2i9I27fvuZNfBlImDP5wKsCOxCDMRDNxlipCe8rmnUAaDpqlQ93upnA0SzF2pjWhttozSA=="

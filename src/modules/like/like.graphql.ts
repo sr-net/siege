@@ -25,11 +25,11 @@ export const likedResolver = resolver.of(Strat, {
   liked: field(v.boolean(), async ({ uuid }) => {
     const ctx = useContext<GraphQLContext>()
 
-    if (ctx.var.sessionUuid == null) return false
+    if (ctx.sessionUuid == null) return false
 
     return dbClient.queryRequiredSingle<boolean>(likedQuery, {
       id: uuid,
-      sessionId: ctx.var.sessionUuid,
+      sessionId: ctx.sessionUuid,
     })
   }),
 })
@@ -88,10 +88,10 @@ export const likeResolver = resolver({
 
       const result = await dbClient.queryRequiredSingle<QueryResult>(likeQuery, {
         stratId: args.uuid,
-        sessionId: ctx.var.sessionUuid,
+        sessionId: ctx.getOrCreateSessionUuid(),
       })
 
-      ctx.var.logger.debug({ result })
+      ctx.logger.debug({ result })
 
       return result.strat
     },
@@ -104,16 +104,12 @@ export const likeResolver = resolver({
     resolve: async (args) => {
       const ctx = useContext<GraphQLContext>()
 
-      if (ctx.var.sessionUuid == null) {
-        ctx.var.setSessionUuid()
-      }
-
       const result = await dbClient.queryRequiredSingle<QueryResult>(unlikeQuery, {
         stratId: args.uuid,
-        sessionId: ctx.var.sessionUuid,
+        sessionId: ctx.getOrCreateSessionUuid(),
       })
 
-      ctx.var.logger.debug({ result })
+      ctx.logger.debug({ result })
 
       return result.strat
     },

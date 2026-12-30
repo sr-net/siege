@@ -1,4 +1,4 @@
-import { serve } from "@hono/node-server"
+import { serve } from "h3"
 
 import { buildApp } from "#/app.ts"
 import { config } from "#/config.ts"
@@ -7,19 +7,11 @@ import { createSchema } from "#/graphql/schema.ts"
 
 const start = async () => {
   const schema = await createSchema()
-  const app = await buildApp(schema)
+  const app = buildApp(schema)
 
   await dbClient.ensureConnected()
 
-  serve(
-    {
-      fetch: app.fetch,
-      port: config.port,
-    },
-    () => {
-      console.log(`Listening on ${config.port}`)
-    },
-  )
+  serve(app, { port: config.port })
 }
 
 void start()
